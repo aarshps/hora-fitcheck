@@ -21,6 +21,7 @@ npm install
 
 ## Usage
 
+### Option 1: Hugging Face (Free, but has rate limits)
 1. **Set your Hugging Face API Token:**
    You will need a free Hugging Face API Token (`READ` permissions are fine).
    
@@ -28,7 +29,14 @@ npm install
    export HF_TOKEN="your_hf_token_here"
    ```
 
-2. **Configure Images:**
+### Option 2: Replicate (Paid, completely parallel, no rate limits)
+If you want to run models perfectly in parallel without the HF ZeroGPU queue errors, use the Replicate script.
+1. **Set your Replicate API Token:**
+   ```bash
+   export REPLICATE_API_TOKEN="your_replicate_token_here"
+   ```
+
+2. **Configure Images (For both options):**
    The script requires an image of a person and an image of the garment. You can pass them as environment variables:
    
    ```bash
@@ -38,13 +46,17 @@ npm install
    ```
 
 3. **Run the Generation Pipeline:**
-   The `vton_parallel.js` script kicks off all the models at once.
-   
+   For Hugging Face:
    ```bash
    node vton_parallel.js
    ```
+
+   For Replicate:
+   ```bash
+   node vton_replicate.js
+   ```
    
-   *(Note: Free Hugging Face tiers have ZeroGPU rate limits. If running in parallel hits limits, you may need to run models sequentially or upgrade your HF account.)*
+   *(Note: Free Hugging Face tiers have ZeroGPU rate limits. If running in parallel hits limits, switch to Replicate or run models sequentially.)*
 
 ## Standalone Scripts
 
