@@ -65,4 +65,8 @@ You can also run individual model scripts:
 - `node vton_oot.js` (OOTDiffusion)
 - `node vton_kolors.js` (Kolors)
 
-*(Remember to set your `HF_TOKEN` before running them!)*
+## Session Knowledge / Developer Notes
+Future agents picking up this project should note the following:
+- **Current State:** Replicate integration (`vton_replicate.js`) is completely configured to run parallel VTON models. However, it is currently throwing a `402 Payment Required` error. The user needs to add billing to Replicate before it will work. 
+- **Hugging Face Limits:** The `vton_parallel.js` script hits ZeroGPU rate limits when trying to spawn too many parallel Gradio requests on free tiers. The script still contains retry logic for Kolors.
+- **Skills Extracted:** This repo contains a `skills/` directory with reusable knowledge about extracting images from Gradio (`gradio-image-extraction`), Replicate VTON configuration (`replicate-vton`), and pathing in Android Termux (`termux-android-paths`).
